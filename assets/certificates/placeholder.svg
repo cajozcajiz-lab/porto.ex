@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" fill="none">
+  <rect width="1200" height="850" rx="30" fill="#F4EFEA"/>
+  <rect x="42" y="42" width="1116" height="766" rx="22" stroke="#A7683C" stroke-width="4"/>
+  <rect x="62" y="62" width="1076" height="726" rx="14" stroke="#D4A373" stroke-width="2"/>
+  <circle cx="600" cy="250" r="58" fill="#D4A373" fill-opacity=".2"/>
+  <path d="M580 250h40M600 230v40" stroke="#A7683C" stroke-width="8" stroke-linecap="round"/>
+  <text x="600" y="375" fill="#071E19" font-family="Arial,sans-serif" font-size="34" font-weight="700" text-anchor="middle">Pratinjau Sertifikat</text>
+  <text x="600" y="435" fill="#4A3E34" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">Ganti gambar ini dengan sertifikat asli</text>
+  <path d="M390 500h420" stroke="#D5C7B8" stroke-width="3" stroke-linecap="round"/>
+  <text x="600" y="560" fill="#8A7B6E" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">Belum ada dokumen sertifikat yang ditambahkan</text>
+</svg>
