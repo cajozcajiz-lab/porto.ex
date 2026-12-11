@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safna Khairati — Web Developer & UI/UX Designer</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script src="tailwind.config.js"></script>
+
+</head>
+<body class="bg-[#081714] text-sand-100 font-sans antialiased selection:bg-accent selection:text-forest-900 relative">
+
+  <!-- Fixed Top Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-[#071e19]/75 border-b border-sand-200/10">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full border border-accent/40 flex items-center justify-center bg-forest-800/80 group-hover:border-accent transition-colors">
+          <span class="font-syne font-bold text-accent text-sm">SK</span>
+        </div>
+        <div>
+          <span class="font-syne font-bold tracking-tight text-sand-50 group-hover:text-accent transition-colors block text-base">Safna Khairati</span>
+          <span class="text-[10px] tracking-widest uppercase text-sand-400 font-medium block -mt-1">Portfolio &bull; 2026</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#hero" class="text-sand-300 hover:text-accent transition-colors">Home</a>
+        <a href="#about" class="text-sand-300 hover:text-accent transition-colors">About</a>
+        <a href="#skills" class="text-sand-300 hover:text-accent transition-colors">Skills</a>
+        <a href="#projects" class="text-sand-300 hover:text-accent transition-colors">Projects</a>
+        <a href="#services" class="text-sand-300 hover:text-accent transition-colors">Services</a>
+        <a href="#experience" class="text-sand-300 hover:text-accent transition-colors">Philosophy</a>
+        <a href="#contact" class="px-5 py-2.5 rounded-full bg-accent/15 border border-accent/40 text-accent hover:bg-accent hover:text-forest-900 font-semibold transition-all duration-300">
+          Get in Touch
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 text-sand-200 hover:text-accent focus:outline-none">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden px-6 pt-2 pb-6 border-t border-white/5 bg-forest-900/95 backdrop-blur-xl">
+      <div class="flex flex-col gap-4 text-base font-medium pt-2">
+        <a href="#hero" class="mobile-nav-link text-sand-200 hover:text-accent py-2">Home</a>
+        <a href="#about" class="mobile-nav-link text-sand-200 hover:text-accent py-2">About</a>
+        <a href="#skills" class="mobile-nav-link text-sand-200 hover:text-accent py-2">Skills</a>
+        <a href="#projects" class="mobile-nav-link text-sand-200 hover:text-accent py-2">Projects</a>
+        <a href="#services" class="mobile-nav-link text-sand-200 hover:text-accent py-2">Services</a>
+        <a href="#experience" class="mobile-nav-link text-sand-200 hover:text-accent py-2">Philosophy</a>
+        <a href="#contact" class="mobile-nav-link text-center mt-2 px-5 py-3 rounded-xl bg-accent text-forest-900 font-bold">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right Floating Section Tracker -->
+  <aside class="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-3 items-center" aria-label="Slide Indicator">
+    <a href="#hero" title="Hero" class="slide-dot w-2.5 h-2.5 rounded-full bg-white/20 transition-all duration-300 active" data-target="hero"></a>
+    <a href="#about" title="About" class="slide-dot w-2.5 h-2.5 rounded-full bg-white/20 transition-all duration-300" data-target="about"></a>
+    <a href="#skills" title="Skills" class="slide-dot w-2.5 h-2.5 rounded-full bg-white/20 transition-all duration-300" data-target="skills"></a>
+    <a href="#projects" title="Projects" class="slide-dot w-2.5 h-2.5 rounded-full bg-white/20 transition-all duration-300" data-target="projects"></a>
+    <a href="#services" title="Services" class="slide-dot w-2.5 h-2.5 rounded-full bg-white/20 transition-all duration-300" data-target="services"></a>
+    <a href="#experience" title="Statement" class="slide-dot w-2.5 h-2.5 rounded-full bg-white/20 transition-all duration-300" data-target="experience"></a>
+    <a href="#contact" title="Contact" class="slide-dot w-2.5 h-2.5 rounded-full bg-white/20 transition-all duration-300" data-target="contact"></a>
+  </aside>
+
+  <!-- SLIDE 1: HERO SECTION -->
+  <section id="hero" class="min-h-screen relative flex items-center pt-24 pb-16 overflow-hidden hero-glow">
+    <div class="absolute inset-0 bg-noise pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-6 w-full relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center min-h-[80vh]">
+        
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 flex flex-col justify-center space-y-7">
+          <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-accent/30 bg-forest-800/70 w-fit backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-xs font-semibold tracking-wider text-accent uppercase">Available for Q2 Projects &amp; UI Consultation</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="font-syne font-extrabold text-4xl sm:text-6xl lg:text-7xl leading-[1.08] text-sand-50 tracking-tight">
+              Crafting <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent via-sand-200 to-clay-500 font-serif italic font-normal">Intuitive</span> &amp; High-Impact Digital Experiences.
+            </h1>
+            <p class="font-syne text-xl sm:text-2xl text-accent/90 font-semibold tracking-wide">
+              Safna Khairati &mdash; <span class="text-sand-300 font-sans font-normal text-lg sm:text-xl">Web Developer &amp; UI/UX Designer</span>
+            </p>
+          </div>
+
+          <p class="text-sand-300 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
+            Merging clean aesthetic design systems with performant full-stack code. Dedicated to transforming complex ideas into effortless, conversion-driven web products.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#projects" class="group px-7 py-4 rounded-full bg-accent text-forest-900 font-bold hover:bg-white transition-all duration-300 flex items-center gap-3 shadow-lg shadow-accent/20">
+              <span>View My Work</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </a>
+            <a href="#contact" class="px-7 py-4 rounded-full border border-sand-200/25 text-sand-100 hover:border-accent hover:text-accent transition-all duration-300 flex items-center gap-2 backdrop-blur-sm bg-forest-800/30">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>Contact Me</span>
+            </a>
+            <a href="https://dvxrhkgloakisnvqoxgl.supabase.co/storage/v1/object/sign/images/inputs/1787601282533_0kombat71.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV80NWE1YWU1ZS0xNzg4LTRiMWYtYWM5OC1hMjgwNmQ2OTM4ZWMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpbWFnZXMvaW5wdXRzLzE3ODc2MDEyODI1MzNfMGtvbWJhdDcxLmpwZWciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzg3NjAxMzg1LCJleHAiOjE4MTkxMzczODV9.4xlPdthvV63oyqARTCAitXXTR6ZF8xJHhtkOmZl8lOU" target="_blank" class="text-xs text-sand-400 hover:text-sand-200 underline underline-offset-4 flex items-center gap-1.5 ml-2">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Download CV
+            </a>
+          </div>
+
+          <!-- Hero Metrics -->
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-sand-200/10 max-w-lg">
+            <div>
+              <p class="font-syne text-2xl sm:text-3xl font-bold text-accent">4+ <span class="text-sm font-sans font-normal text-sand-400">Years</span></p>
+              <p class="text-xs text-sand-400 uppercase tracking-wider mt-0.5">Design &amp; Code</p>
+            </div>
+            <div>
+              <p class="font-syne text-2xl sm:text-3xl font-bold text-sand-50">35+ <span class="text-sm font-sans font-normal text-sand-400">Projects</span></p>
+              <p class="text-xs text-sand-400 uppercase tracking-wider mt-0.5">Shipped Globally</p>
+            </div>
+            <div>
+              <p class="font-syne text-2xl sm:text-3xl font-bold text-accent">99.8%</p>
+              <p class="text-xs text-sand-400 uppercase tracking-wider mt-0.5">Client Delight</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Photo: High Impact Editorial Mask (Asset 1) -->
+        <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-md">
+            <!-- Decorative Frames -->
+            <div class="absolute -inset-4 rounded-[2.5rem] border border-accent/20 bg-gradient-to-tr from-forest-800/50 to-transparent -rotate-2"></div>
+            <div class="absolute -top-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-2xl"></div>
+            
+            <!-- Main Photo Container -->
+            <div class="relative rounded-[2rem] overflow-hidden border-2 border-accent/40 shadow-2xl shadow-forest-900/80 bg-forest-900 aspect-[9/14]">
+              <img 
+                src="https://dvxrhkgloakisnvqoxgl.supabase.co/storage/v1/object/sign/images/inputs/1787601282533_0kombat71.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV80NWE1YWU1ZS0xNzg4LTRiMWYtYWM5OC1hMjgwNmQ2OTM4ZWMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpbWFnZXMvaW5wdXRzLzE3ODc2MDEyODI1MzNfMGtvbWJhdDcxLmpwZWciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzg3NjAxMzg1LCJleHAiOjE4MTkxMzczODV9.4xlPdthvV63oyqARTCAitXXTR6ZF8xJHhtkOmZl8lOU" 
+                alt="Safna Khairati - Hero" 
+                class="w-full h-full object-cover object-center"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-900 via-transparent to-forest-900/20 opacity-70"></div>
+              
+              <!-- Floating Pill Card on Hero Image -->
+              <div class="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-forest-900/85 backdrop-blur-md border border-accent/30 flex items-center justify-between">
+                <div>
+                  <p class="text-xs text-accent font-semibold uppercase tracking-wider">Currently Building</p>
+                  <p class="text-sm font-syne font-bold text-sand-100">Zenith UI &amp; FinTech Design System</p>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center text-accent">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Floating Stamp -->
+            <div class="absolute -bottom-5 -left-5 bg-sand-100 text-forest-900 p-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-sand-300">
+              <div class="w-8 h-8 rounded-full bg-forest-800 text-accent flex items-center justify-center">
+                <i data-lucide="code-2" class="w-4 h-4"></i>
+              </div>
+              <div class="text-xs">
+                <p class="font-bold leading-tight">Dev &times; Design</p>
+                <p class="text-forest-700 text-[10px]">End-to-End Synergy</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: EDITORIAL ABOUT ME SECTION (Asset 2) -->
+  <section id="about" class="py-28 relative bg-[#091f1a] border-y border-white/5 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      
+      <!-- Section Title Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <div>
+          <span class="text-xs font-semibold tracking-widest uppercase text-accent">02 / Narrative</span>
+          <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-sand-50 mt-2">
+            The Mind Behind the <span class="font-serif italic font-normal text-sand-300">Interface.</span>
+          </h2>
+        </div>
+        <p class="text-sand-400 text-sm max-w-md">
+          A blend of engineering discipline and visual intuition, creating digital products people enjoy using everyday.
+        </p>
+      </div>
+
+      <!-- Split Layout with Overlapping Visual Composition -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Photo with Architectural Frame (Asset 2) -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-sm lg:max-w-none">
+            <!-- Overlap backdrop layer -->
+            <div class="absolute -top-4 -left-4 w-full h-full rounded-3xl border border-sand-400/20 bg-forest-800/40"></div>
+            
+            <div class="relative rounded-3xl overflow-hidden border border-sand-300/30 shadow-2xl img-zoom-container aspect-[3/4] bg-forest-900">
+              <img 
+                src="https://dvxrhkgloakisnvqoxgl.supabase.co/storage/v1/object/sign/images/inputs/1787601266944_42n88ubri.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV80NWE1YWU1ZS0xNzg4LTRiMWYtYWM5OC1hMjgwNmQ2OTM4ZWMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpbWFnZXMvaW5wdXRzLzE3ODc2MDEyNjY5NDRfNDJuODh1YnJpLmpwZWciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzg3NjAxMzg1LCJleHAiOjE4MTkxMzczODV9.b4KFosgbCq2vjvWytgqJbZXG27rMcHTDH14_JyJNQ2I" 
+                alt="Safna Khairati - Editorial About" 
+                class="w-full h-full object-cover object-top"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-900 via-transparent to-transparent opacity-60"></div>
+            </div>
+
+            <!-- Overlapping Editorial Badge -->
+            <div class="absolute -bottom-6 -right-4 sm:right-6 bg-forest-900/90 backdrop-blur-md p-5 rounded-2xl border border-accent/40 shadow-xl max-w-xs">
+              <p class="text-xs font-serif italic text-accent text-lg">"Good design is obvious. Great design is transparent."</p>
+              <p class="text-[11px] text-sand-400 mt-2 font-medium tracking-wider uppercase">&mdash; Design Creed</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Content Cards -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-forest-800/30 border border-sand-200/10 rounded-3xl p-8 backdrop-blur-sm space-y-4">
+            <h3 class="font-syne text-2xl font-bold text-sand-100 flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full bg-accent"></span>
+              Human-Centric Engineering
+            </h3>
+            <p class="text-sand-300 text-base leading-relaxed font-light">
+              Hi, I’m <strong>Safna Khairati</strong>. As a dual-threat developer and designer, I bridge the historic disconnect between Figma wireframes and browser execution. I believe interactive software should not only look polished but also feel silky smooth under human fingers.
+            </p>
+            <p class="text-sand-300 text-base leading-relaxed font-light">
+              My background in computational logic paired with visual arts allows me to design atomic components in Figma, then craft clean, accessible, and fast CSS/JS implementations without losing a single pixel of design intention.
+            </p>
+          </div>
+
+          <!-- Quick facts grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-forest-800/20 border border-sand-200/10 hover:border-accent/30 transition-colors">
+              <div class="text-accent mb-2"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+              <h4 class="text-sm font-bold text-sand-100 uppercase tracking-wider">Location &amp; Work</h4>
+              <p class="text-xs text-sand-400 mt-1">Aceh, Indonesia &bull; Remote Worldwide</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-forest-800/20 border border-sand-200/10 hover:border-accent/30 transition-colors">
+              <div class="text-accent mb-2"><i data-lucide="layers" class="w-5 h-5"></i></div>
+              <h4 class="text-sm font-bold text-sand-100 uppercase tracking-wider">Specialties</h4>
+              <p class="text-xs text-sand-400 mt-1">SaaS Platforms, High-conversion Landing Pages, Mobile UI</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-forest-800/20 border border-sand-200/10 hover:border-accent/30 transition-colors">
+              <div class="text-accent mb-2"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+              <h4 class="text-sm font-bold text-sand-100 uppercase tracking-wider">Tech Core</h4>
+              <p class="text-xs text-sand-400 mt-1">HTML, CSS, JavaScript, React, Node.js, Python</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-forest-800/20 border border-sand-200/10 hover:border-accent/30 transition-colors">
+              <div class="text-accent mb-2"><i data-lucide="palette" class="w-5 h-5"></i></div>
+              <h4 class="text-sm font-bold text-sand-100 uppercase tracking-wider">Design Stack</h4>
+              <p class="text-xs text-sand-400 mt-1">Figma, Design Tokens, Micro-interactions, Wireframing</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: SKILLS & MASTERY MATRIX -->
+  <section id="skills" class="py-28 relative bg-[#071915]">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-semibold tracking-widest uppercase text-accent">03 / Competencies</span>
+        <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-sand-50 mt-2">
+          Skills &amp; Toolkit
+        </h2>
+        <p class="text-sand-400 text-sm mt-3">
+          Curated expertise across the modern development and user experience ecosystem.
+        </p>
+
+        <!-- Interactive Skill Filter Tabs -->
+        <div class="flex items-center justify-center gap-2 mt-8 p-1 bg-forest-900/90 rounded-full border border-sand-200/15 w-fit mx-auto">
+          <button class="skill-filter-btn active px-5 py-2 rounded-full text-xs font-semibold tracking-wider transition-all bg-accent text-forest-900" data-filter="all">All Skills</button>
+          <button class="skill-filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider transition-all text-sand-300 hover:text-white" data-filter="dev">Development</button>
+          <button class="skill-filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider transition-all text-sand-300 hover:text-white" data-filter="design">UI/UX Design</button>
+        </div>
+      </div>
+
+      <!-- Skills Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="skillsContainer">
+        
+        <!-- Skill 1: HTML5 & Semantics -->
+        <div class="skill-card dev p-6 rounded-3xl bg-forest-800/30 border border-sand-200/10 hover:border-accent/40 hover:bg-forest-800/50 transition-all duration-300 group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-forest-900 border border-sand-200/15 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+              <i data-lucide="code" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-bold text-accent font-syne">98%</span>
+          </div>
+          <h3 class="font-syne text-lg font-bold text-sand-100">HTML5 / Semantic Web</h3>
+          <p class="text-xs text-sand-400 mt-1">SEO optimization, deep accessibility (a11y), clean DOM structure.</p>
+          <div class="w-full bg-forest-900 h-1.5 rounded-full mt-4 overflow-hidden">
+            <div class="bg-accent h-full rounded-full transition-all duration-1000" style="width: 98%"></div>
+          </div>
+        </div>
+
+        <!-- Skill 2: Modern CSS & Tailwind -->
+        <div class="skill-card dev p-6 rounded-3xl bg-forest-800/30 border border-sand-200/10 hover:border-accent/40 hover:bg-forest-800/50 transition-all duration-300 group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-forest-900 border border-sand-200/15 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+              <i data-lucide="layout" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-bold text-accent font-syne">95%</span>
+          </div>
+          <h3 class="font-syne text-lg font-bold text-sand-100">CSS3 &amp; Tailwind CSS</h3>
+          <p class="text-xs text-sand-400 mt-1">Flexbox, CSS Grid, keyframe animations, custom utility architectures.</p>
+          <div class="w-full bg-forest-900 h-1.5 rounded-full mt-4 overflow-hidden">
+            <div class="bg-accent h-full rounded-full transition-all duration-1000" style="width: 95%"></div>
+          </div>
+        </div>
+
+        <!-- Skill 3: JavaScript -->
+        <div class="skill-card dev p-6 rounded-3xl bg-forest-800/30 border border-sand-200/10 hover:border-accent/40 hover:bg-forest-800/50 transition-all duration-300 group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-forest-900 border border-sand-200/15 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+              <i data-lucide="terminal" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-bold text-accent font-syne">92%</span>
+          </div>
+          <h3 class="font-syne text-lg font-bold text-sand-100">JavaScript (ES6+)</h3>
+          <p class="text-xs text-sand-400 mt-1">Async APIs, DOM manipulation, state management, interactive modules.</p>
+          <div class="w-full bg-forest-900 h-1.5 rounded-full mt-4 overflow-hidden">
+            <div class="bg-accent h-full rounded-full transition-all duration-1000" style="width: 92%"></div>
+          </div>
+        </div>
+
+        <!-- Skill 4: Python -->
+        <div class="skill-card dev p-6 rounded-3xl bg-forest-800/30 border border-sand-200/10 hover:border-accent/40 hover:bg-forest-800/50 transition-all duration-300 group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-forest-900 border border-sand-200/15 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+              <i data-lucide="binary" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-bold text-accent font-syne">86%</span>
+          </div>
+          <h3 class="font-syne text-lg font-bold text-sand-100">Python</h3>
+          <p class="text-xs text-sand-400 mt-1">Backend scripts, automation, data ingestion, API development.</p>
+          <div class="w-full bg-forest-900 h-1.5 rounded-full mt-4 overflow-hidden">
+            <div class="bg-accent h-full rounded-full transition-all duration-1000" style="width: 86%"></div>
+          </div>
+        </div>
+
+        <!-- Skill 5: Figma -->
+        <div class="skill-card design p-6 rounded-3xl bg-forest-800/30 border border-sand-200/10 hover:border-accent/40 hover:bg-forest-800/50 transition-all duration-300 group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-forest-900 border border-sand-200/15 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+              <i data-lucide="figma" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-bold text-accent font-syne">96%</span>
+          </div>
+          <h3 class="font-syne text-lg font-bold text-sand-100">Figma Mastery</h3>
+          <p class="text-xs text-sand-400 mt-1">Auto-layout, variables, interactive component variants, design tokens.</p>
+          <div class="w-full bg-forest-900 h-1.5 rounded-full mt-4 overflow-hidden">
+            <div class="bg-accent h-full rounded-full transition-all duration-1000" style="width: 96%"></div>
+          </div>
+        </div>
+
+        <!-- Skill 6: UI/UX Design -->
+        <div class="skill-card design p-6 rounded-3xl bg-forest-800/30 border border-sand-200/10 hover:border-accent/40 hover:bg-forest-800/50 transition-all duration-300 group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-forest-900 border border-sand-200/15 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+              <i data-lucide="wand-2" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-bold text-accent font-syne">94%</span>
+          </div>
+          <h3 class="font-syne text-lg font-bold text-sand-100">UI/UX Architecture</h3>
+          <p class="text-xs text-sand-400 mt-1">User journey mapping, information architecture, wireframing &amp; testing.</p>
+          <div class="w-full bg-forest-900 h-1.5 rounded-full mt-4 overflow-hidden">
+            <div class="bg-accent h-full rounded-full transition-all duration-1000" style="width: 94%"></div>
+          </div>
+        </div>
+
+        <!-- Skill 7: Responsive Web Design -->
+        <div class="skill-card dev p-6 rounded-3xl bg-forest-800/30 border border-sand-200/10 hover:border-accent/40 hover:bg-forest-800/50 transition-all duration-300 group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-forest-900 border border-sand-200/15 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+              <i data-lucide="smartphone" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-bold text-accent font-syne">97%</span>
+          </div>
+          <h3 class="font-syne text-lg font-bold text-sand-100">Responsive Web Design</h3>
+          <p class="text-xs text-sand-400 mt-1">Mobile-first fluid layouts, breakpoint strategy, high-DPI assets.</p>
+          <div class="w-full bg-forest-900 h-1.5 rounded-full mt-4 overflow-hidden">
+            <div class="bg-accent h-full rounded-full transition-all duration-1000" style="width: 97%"></div>
+          </div>
+        </div>
+
+        <!-- Skill 8: Prototyping -->
+        <div class="skill-card design p-6 rounded-3xl bg-forest-800/30 border border-sand-200/10 hover:border-accent/40 hover:bg-forest-800/50 transition-all duration-300 group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-forest-900 border border-sand-200/15 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+              <i data-lucide="play-circle" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-bold text-accent font-syne">90%</span>
+          </div>
+          <h3 class="font-syne text-lg font-bold text-sand-100">High-Fidelity Prototyping</h3>
+          <p class="text-xs text-sand-400 mt-1">Smart animate, micro-interactions, click-through usability tests.</p>
+          <div class="w-full bg-forest-900 h-1.5 rounded-full mt-4 overflow-hidden">
+            <div class="bg-accent h-full rounded-full transition-all duration-1000" style="width: 90%"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: PROJECTS SHOWCASE (Layered with Asset 3) -->
+  <section id="projects" class="py-28 relative bg-[#09221c] border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <div>
+          <span class="text-xs font-semibold tracking-widest uppercase text-accent">04 / Selected Works</span>
+          <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-sand-50 mt-2">
+            Featured <span class="font-serif italic font-normal text-sand-300">Projects.</span>
+          </h2>
+        </div>
+        <p class="text-sand-400 text-sm max-w-md">
+          A showcase of bespoke web applications, responsive websites, and custom UI system architectures.
+        </p>
+      </div>
+
+      <!-- Projects Grid Layout with Creative Visual Integration -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Project 1 (Large Featured Card with Photo Asset 3 Inset) -->
+        <div class="lg:col-span-7 bg-forest-900 rounded-3xl border border-sand-200/15 overflow-hidden flex flex-col justify-between group hover:border-accent/40 transition-all duration-500 shadow-2xl">
+          <div class="relative aspect-video overflow-hidden bg-forest-800">
+            <img 
+              src="https://dvxrhkgloakisnvqoxgl.supabase.co/storage/v1/object/sign/images/inputs/1787601255096_8yokc1b9m.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV80NWE1YWU1ZS0xNzg4LTRiMWYtYWM5OC1hMjgwNmQ2OTM4ZWMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpbWFnZXMvaW5wdXRzLzE3ODc2MDEyNTUwOTZfOHlva2MxYjltLmpwZWciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzg3NjAxMzg1LCJleHAiOjE4MTkxMzczODV9.KQKbuwZXZ96t-RGOglrC-U-GZ7XPIaYNjhQ3o9ORXU8" 
+              alt="Artisan Roastery Digital Platform" 
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-90"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-900 via-forest-900/30 to-transparent"></div>
+            
+            <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-forest-900/80 backdrop-blur-md border border-accent/40 text-[11px] font-semibold text-accent uppercase tracking-wider">
+              Featured Case Study
+            </div>
+          </div>
+
+          <div class="p-8 space-y-4">
+            <div class="flex items-center gap-3 text-xs text-sand-400 font-medium">
+              <span>E-Commerce &amp; Brand Portal</span>
+              <span>&bull;</span>
+              <span>2024</span>
+            </div>
+            <h3 class="font-syne text-2xl sm:text-3xl font-bold text-sand-100 group-hover:text-accent transition-colors">
+              Kuta Roastery &amp; Culinary Experience Platform
+            </h3>
+            <p class="text-sand-300 text-sm leading-relaxed font-light">
+              End-to-end digital transformation for an artisanal cafe &amp; culinary space. Included dynamic digital menus, table reservation booking, and interactive item explorer with lightning-fast load times.
+            </p>
+            
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-3 py-1 rounded-lg bg-forest-800 text-sand-300 text-xs border border-white/5">Figma UI/UX</span>
+              <span class="px-3 py-1 rounded-lg bg-forest-800 text-sand-300 text-xs border border-white/5">JavaScript</span>
+              <span class="px-3 py-1 rounded-lg bg-forest-800 text-sand-300 text-xs border border-white/5">Tailwind CSS</span>
+              <span class="px-3 py-1 rounded-lg bg-forest-800 text-sand-300 text-xs border border-white/5">Python API</span>
+            </div>
+
+            <div class="pt-4 flex items-center justify-between">
+              <button onclick="openProjectModal('kuta')" class="text-accent font-semibold text-sm flex items-center gap-2 hover:underline underline-offset-4">
+                <span>View Full Project Details</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side Projects (2 Cards) -->
+        <div class="lg:col-span-5 flex flex-col gap-8">
+          
+          <!-- Project 2 -->
+          <div class="bg-forest-900 rounded-3xl border border-sand-200/15 p-7 flex flex-col justify-between group hover:border-accent/40 transition-all duration-300">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-accent uppercase tracking-wider">FinTech SaaS UI</span>
+                <span class="text-xs text-sand-400">Web App</span>
+              </div>
+              <h3 class="font-syne text-xl font-bold text-sand-100 group-hover:text-accent transition-colors">
+                NovaPay &mdash; Analytics Dashboard
+              </h3>
+              <p class="text-sand-300 text-xs leading-relaxed font-light">
+                Modern cryptocurrency &amp; fiat multi-currency asset dashboard with dark mode design system, responsive charts, and real-time transaction telemetry.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-0.5 rounded-md bg-forest-800 text-sand-300 text-[11px]">Figma</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-forest-800 text-sand-300 text-[11px]">Next.js</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-forest-800 text-sand-300 text-[11px]">Tailwind</span>
+              </div>
+            </div>
+            <div class="pt-5 mt-2 border-t border-sand-200/10">
+              <button onclick="openProjectModal('novapay')" class="text-accent font-semibold text-xs flex items-center gap-1.5 hover:underline">
+                <span>View Project</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="bg-forest-900 rounded-3xl border border-sand-200/15 p-7 flex flex-col justify-between group hover:border-accent/40 transition-all duration-300">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-accent uppercase tracking-wider">Design System</span>
+                <span class="text-xs text-sand-400">Component Kit</span>
+              </div>
+              <h3 class="font-syne text-xl font-bold text-sand-100 group-hover:text-accent transition-colors">
+                Aether Design Tokens &amp; Component Hub
+              </h3>
+              <p class="text-sand-300 text-xs leading-relaxed font-light">
+                Comprehensive UI library containing 120+ atomic components with accessible color contrast and cross-browser JavaScript interaction triggers.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-0.5 rounded-md bg-forest-800 text-sand-300 text-[11px]">Design Tokens</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-forest-800 text-sand-300 text-[11px]">HTML/CSS</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-forest-800 text-sand-300 text-[11px]">Storybook</span>
+              </div>
+            </div>
+            <div class="pt-5 mt-2 border-t border-sand-200/10">
+              <button onclick="openProjectModal('aether')" class="text-accent font-semibold text-xs flex items-center gap-1.5 hover:underline">
+                <span>View Project</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SLIDE 5: SERVICES OFFERED -->
+  <section id="services" class="py-28 relative bg-[#071b16]">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-semibold tracking-widest uppercase text-accent">05 / Solutions</span>
+        <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-sand-50 mt-2">
+          Services &amp; Capabilities
+        </h2>
+        <p class="text-sand-400 text-sm mt-3">
+          Customized services tailored to elevate brand credibility and drive user actions.
+        </p>
+      </div>
+
+      <!-- Services 5-Card Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Service 1 -->
+        <div class="p-8 rounded-3xl bg-forest-800/30 border border-sand-200/10 hover:border-accent hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-forest-900 border border-sand-200/20 text-accent flex items-center justify-center mb-6">
+              <i data-lucide="code-xml" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-syne text-xl font-bold text-sand-100">Web Development</h3>
+            <p class="text-sand-300 text-sm mt-3 leading-relaxed font-light">
+              Clean, modular, and maintainable frontend development using modern HTML, CSS, JavaScript, and backend integration. Fast load times and high SEO scores guaranteed.
+            </p>
+          </div>
+          <ul class="mt-6 pt-6 border-t border-white/5 text-xs text-sand-400 space-y-2">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Vanilla JS / Frameworks</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> API &amp; Database hooks</li>
+          </ul>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="p-8 rounded-3xl bg-forest-800/30 border border-sand-200/10 hover:border-accent hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-forest-900 border border-sand-200/20 text-accent flex items-center justify-center mb-6">
+              <i data-lucide="sparkle" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-syne text-xl font-bold text-sand-100">UI/UX Design</h3>
+            <p class="text-sand-300 text-sm mt-3 leading-relaxed font-light">
+              Crafting intuitive visual hierarchies, persona-driven wireframes, and high-fidelity clickable prototypes that eliminate user friction and amplify conversion rates.
+            </p>
+          </div>
+          <ul class="mt-6 pt-6 border-t border-white/5 text-xs text-sand-400 space-y-2">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Figma Design Systems</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> User Journey Mapping</li>
+          </ul>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="p-8 rounded-3xl bg-forest-800/30 border border-sand-200/10 hover:border-accent hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-forest-900 border border-sand-200/20 text-accent flex items-center justify-center mb-6">
+              <i data-lucide="flame" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-syne text-xl font-bold text-sand-100">Landing Page Design</h3>
+            <p class="text-sand-300 text-sm mt-3 leading-relaxed font-light">
+              Purpose-built landing pages designed for high-growth campaigns, digital products, and SaaS launches that capture customer interest and convert leads.
+            </p>
+          </div>
+          <ul class="mt-6 pt-6 border-t border-white/5 text-xs text-sand-400 space-y-2">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> High-Converting Layouts</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Micro-Animations &amp; CTA</li>
+          </ul>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="p-8 rounded-3xl bg-forest-800/30 border border-sand-200/10 hover:border-accent hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-forest-900 border border-sand-200/20 text-accent flex items-center justify-center mb-6">
+              <i data-lucide="smartphone" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-syne text-xl font-bold text-sand-100">Responsive Web Design</h3>
+            <p class="text-sand-300 text-sm mt-3 leading-relaxed font-light">
+              Pixel-perfect responsiveness across phones, tablets, foldables, and ultra-wide desktop monitors without layout breakage or performance degradation.
+            </p>
+          </div>
+          <ul class="mt-6 pt-6 border-t border-white/5 text-xs text-sand-400 space-y-2">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Touch-friendly interactions</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Cross-browser testing</li>
+          </ul>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="p-8 rounded-3xl bg-forest-800/30 border border-sand-200/10 hover:border-accent hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-forest-900 border border-sand-200/20 text-accent flex items-center justify-center mb-6">
+              <i data-lucide="refresh-cw" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-syne text-xl font-bold text-sand-100">Website Redesign &amp; Modernization</h3>
+            <p class="text-sand-300 text-sm mt-3 leading-relaxed font-light">
+              Transform dated, slow, or clunky websites into sleek modern experiences. We audit your existing analytics, overhaul visual identity, rewrite code, and elevate overall brand prestige.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-4 mt-6 pt-6 border-t border-white/5">
+            <div class="flex items-center gap-6 text-xs text-sand-400">
+              <span class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Performance Overhaul</span>
+              <span class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Brand Refresh</span>
+            </div>
+            <a href="#contact" class="text-xs font-bold text-accent hover:underline flex items-center gap-1.5">
+              Request Free Audit <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SLIDE 6: IMMERSIVE VISUAL / PHILOSOPHY EXPERIENCE SLIDE (Asset 4) -->
+  <section id="experience" class="min-h-[85vh] relative flex items-center justify-center overflow-hidden">
+    <!-- Full-bleed background with Asset 4 -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="https://dvxrhkgloakisnvqoxgl.supabase.co/storage/v1/object/sign/images/inputs/1787599108931_zxomf8axm.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV80NWE1YWU1ZS0xNzg4LTRiMWYtYWM5OC1hMjgwNmQ2OTM4ZWMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpbWFnZXMvaW5wdXRzLzE3ODc1OTkxMDg5MzFfenhvbWY4YXhtLmpwZWciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzg3NjAxMzg1LCJleHAiOjE4MTkxMzczODV9.cAm-85Ck0La1GOi_X8ATcYAMB_QTmiUjOrhwQEHDhzE" 
+        alt="Safna Khairati - Visual Experience" 
+        class="w-full h-full object-cover object-[center_35%] filter brightness-75 scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-forest-900/95 via-forest-900/80 to-forest-900/90 backdrop-blur-[2px]"></div>
+      <div class="absolute inset-0 bg-forest-900/40"></div>
+    </div>
+
+    <!-- Centered Editorial Statement Card Overlaid -->
+    <div class="max-w-4xl mx-auto px-6 relative z-10 py-20 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-800/80 border border-accent/40 text-accent text-xs uppercase tracking-widest font-semibold mb-6">
+        <i data-lucide="compass" class="w-3.5 h-3.5"></i> 06 / Core Philosophy
+      </div>
+
+      <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl text-sand-50 italic leading-tight">
+        "Design is not just what it looks like and feels like. Design is how it seamlessly functions."
+      </h2>
+
+      <p class="mt-6 text-base sm:text-lg text-sand-300 max-w-2xl mx-auto font-light leading-relaxed">
+        Every line of code and every stroke of the pen is orchestrated to create human resonance. Bridging elegance with execution.
+      </p>
+
+      <!-- Signature block -->
+      <div class="mt-10 flex flex-col items-center justify-center">
+        <p class="font-syne font-bold text-accent text-xl tracking-wider">Safna Khairati</p>
+        <p class="text-xs text-sand-400 uppercase tracking-widest mt-1">Lead Developer &amp; UI Strategist</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: CONTACT SLIDE -->
+  <section id="contact" class="py-28 relative bg-[#061613]">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Contact Info Side -->
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <span class="text-xs font-semibold tracking-widest uppercase text-accent">07 / Connection</span>
+            <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-sand-50 mt-2">
+              Let’s Build Something <span class="font-serif italic font-normal text-sand-300">Remarkable.</span>
+            </h2>
+            <p class="text-sand-400 text-sm mt-4 leading-relaxed">
+              Have an upcoming project, redesign idea, or want to explore collaboration? Send a message and let’s discuss timelines.
+            </p>
+          </div>
+
+          <!-- Contact items -->
+          <div class="space-y-4 pt-2">
+            <a href="mailto:safna.khairati.design@gmail.com" class="p-4 rounded-2xl bg-forest-800/40 border border-sand-200/10 flex items-center gap-4 hover:border-accent transition-colors group">
+              <div class="w-11 h-11 rounded-xl bg-forest-900 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-[11px] text-sand-400 uppercase font-semibold">Direct Email</p>
+                <p class="text-sm font-syne font-bold text-sand-100">safna.khairati.@gmail.com</p>
+              </div>
+            </a>
+
+            <div class="p-4 rounded-2xl bg-forest-800/40 border border-sand-200/10 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-forest-900 flex items-center justify-center text-accent">
+                <i data-lucide="message-square" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-[11px] text-sand-400 uppercase font-semibold">Response Time</p>
+                <p class="text-sm font-syne font-bold text-sand-100">Within 24 Hours</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div>
+            <p class="text-xs text-sand-400 uppercase tracking-widest font-semibold mb-3">Connect on Socials</p>
+            <div class="flex items-center gap-3">
+              <a href="#" class="w-10 h-10 rounded-xl bg-forest-800/80 border border-sand-200/15 flex items-center justify-center text-sand-300 hover:text-accent hover:border-accent transition-colors" title="GitHub">
+                <i data-lucide="github" class="w-4 h-4"></i>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-xl bg-forest-800/80 border border-sand-200/15 flex items-center justify-center text-sand-300 hover:text-accent hover:border-accent transition-colors" title="LinkedIn">
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-xl bg-forest-800/80 border border-sand-200/15 flex items-center justify-center text-sand-300 hover:text-accent hover:border-accent transition-colors" title="Dribbble">
+                <i data-lucide="dribbble" class="w-4 h-4"></i>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-xl bg-forest-800/80 border border-sand-200/15 flex items-center justify-center text-sand-300 hover:text-accent hover:border-accent transition-colors" title="Instagram">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form Box -->
+        <div class="lg:col-span-7 bg-forest-900 p-8 sm:p-10 rounded-3xl border border-sand-200/15 shadow-2xl relative">
+          
+          <form id="portfolioContactForm" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="space-y-2">
+                <label for="userName" class="text-xs font-semibold uppercase tracking-wider text-sand-300">Your Name *</label>
+                <input 
+                  type="text" 
+                  id="userName" 
+                  required 
+                  placeholder="e.g. Maya Lin"
+                  class="w-full px-4 py-3.5 rounded-xl bg-forest-800/50 border border-sand-200/15 text-sand-100 placeholder-sand-400/50 text-sm focus:outline-none focus:border-accent transition-colors"
+                />
+              </div>
+              <div class="space-y-2">
+                <label for="userEmail" class="text-xs font-semibold uppercase tracking-wider text-sand-300">Your Email *</label>
+                <input 
+                  type="email" 
+                  id="userEmail" 
+                  required 
+                  placeholder="e.g. maya@company.com"
+                  class="w-full px-4 py-3.5 rounded-xl bg-forest-800/50 border border-sand-200/15 text-sand-100 placeholder-sand-400/50 text-sm focus:outline-none focus:border-accent transition-colors"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label for="serviceType" class="text-xs font-semibold uppercase tracking-wider text-sand-300">Service Needed</label>
+              <select 
+                id="serviceType"
+                class="w-full px-4 py-3.5 rounded-xl bg-forest-800/50 border border-sand-200/15 text-sand-200 text-sm focus:outline-none focus:border-accent transition-colors"
+              >
+                <option value="web-dev">Web Development</option>
+                <option value="ui-ux">UI/UX Design &amp; Prototyping</option>
+                <option value="landing-page">Landing Page Design</option>
+                <option value="redesign">Website Redesign &amp; Optimization</option>
+                <option value="other">Full-Stack Consultation</option>
+              </select>
+            </div>
+
+            <div class="space-y-2">
+              <label for="userMessage" class="text-xs font-semibold uppercase tracking-wider text-sand-300">Project Brief *</label>
+              <textarea 
+                id="userMessage" 
+                rows="4" 
+                required 
+                placeholder="Tell me a little about your project goals, scope, and estimated timeline..."
+                class="w-full px-4 py-3.5 rounded-xl bg-forest-800/50 border border-sand-200/15 text-sand-100 placeholder-sand-400/50 text-sm focus:outline-none focus:border-accent transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <button 
+              type="submit" 
+              id="submitBtn"
+              class="w-full py-4 rounded-xl bg-accent text-forest-900 font-bold hover:bg-white transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-accent/20"
+            >
+              <span>Send Message</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+
+          <!-- Success Alert Toast (Hidden by default) -->
+          <div id="formSuccessToast" class="hidden absolute inset-0 bg-forest-900/95 backdrop-blur-md rounded-3xl p-8 flex flex-col items-center justify-center text-center">
+            <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-400 flex items-center justify-center mb-4">
+              <i data-lucide="check-circle" class="w-8 h-8"></i>
+            </div>
+            <h4 class="font-syne text-2xl font-bold text-sand-100">Message Received!</h4>
+            <p class="text-sand-300 text-sm max-w-sm mt-2">
+              Thank you for reaching out. I'll review your project details and get back to you within 24 hours.
+            </p>
+            <button onclick="resetContactForm()" class="mt-6 px-6 py-2 rounded-full border border-accent/40 text-accent text-xs font-semibold hover:bg-accent hover:text-forest-900 transition-colors">
+              Send Another Note
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 bg-[#040f0c] border-t border-sand-200/10 text-xs text-sand-400">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; 2025 Alya Nadhira. All rights reserved. Designed &amp; Coded with Precision.</p>
+      <div class="flex items-center gap-6">
+        <a href="#hero" class="hover:text-accent transition-colors">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-300">
+    <div class="bg-forest-900 border border-accent/30 max-w-2xl w-full rounded-3xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeProjectModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-forest-800 text-sand-300 hover:text-white flex items-center justify-center border border-white/10">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="modalContent">
+        <!-- Dynamically filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
